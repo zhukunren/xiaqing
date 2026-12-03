@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#00337a">
+  <title>坐席工作台 · 东吴证券</title>
+  <link rel="icon" type="image/png" href="/assets/brand-mark.png">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div id="nav-scrim" hidden></div>
+  <aside class="sidebar" aria-label="主导航">
+    <div class="brand"><a href="#desk" aria-label="东吴证券坐席工作台"><img src="/assets/soochow-securities.png" alt="东吴证券 SOOCHOW SECURITIES" width="156" height="34"></a></div>
+    <div class="side-content">
+      <div class="product"><span class="product-mark" data-icon="headset"></span><div><strong>客户服务平台</strong><small>智能坐席系统</small></div></div>
+      <nav id="navigation"></nav>
+    </div>
+    <div class="side-bottom">
+      <button type="button" class="promo-link" data-action="promo" hidden><span data-icon="play"></span>观看产品演示 <small>03:00</small></button>
+      <div class="engine"><span class="engine-icon" data-icon="audio-lines"></span><div><strong>千问语音服务</strong><small id="engine-state">读取配置中</small></div></div>
+      <div class="seat"><span class="seat-avatar" data-icon="headset"></span><div><strong>客服坐席 01</strong><small>客户服务中心</small></div></div>
+    </div>
+  </aside>
+  <div class="shell">
+    <header class="topbar">
+      <div class="crumb"><button class="icon mobile-menu" data-action="menu" aria-label="打开导航"><span data-icon="menu"></span></button><span data-icon="panel-left"></span><span>客户服务平台</span><span data-icon="chevron-right"></span><strong id="crumb-page">坐席工作台</strong></div>
+      <div class="top-meta"><span id="today"></span><span class="top-divider"></span><span class="seat-online"><i class="status-dot"></i>坐席在线</span></div>
+    </header>
+    <main id="main" tabindex="-1"><p class="loading">正在载入工作台…</p></main>
+  </div>
+  <audio id="player" preload="metadata" hidden></audio>
+  <dialog id="dialog" aria-labelledby="dialog-title"><div id="dialog-body"></div></dialog>
+  <div id="toast" role="status" hidden></div>
+  <noscript>请启用 JavaScript 后使用坐席工作台。</noscript>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# 源码和文档使用 LF，Windows 命令脚本检出时使用 CRLF。
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# 二进制资源按原始字节存储。
+*.docx binary
+*.pdf binary
+*.jpg binary
+*.png binary
+*.woff2 binary
+*.wav binary
+*.mp4 binary
+
+# 归档文件以内容哈希命名，网页也需要保留原始字节供校验。
+knowledge/originals/** binary !eol

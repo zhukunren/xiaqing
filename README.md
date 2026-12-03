@@ -1,4 +1,4 @@
-# 东吴证券客户服务工作台
+# 客服·营销AI赋能平台
 
 坐席可在同一页面接收千问实时转写、查看客户自述、点击关键词检索交易所条款，并回听已归档的录音。前端使用原生 Web 和 Web Audio，Python 后端使用 FastAPI、WebSocket 与 SQLite。
 
@@ -24,10 +24,16 @@ py -3 -m venv .venv
 1. 首页提供一段带有模拟来电信息的中文合成录音。点击“回放录音”可跟随时间轴试听。
 2. 点击“新建通话”，选择麦克风或电话音频输入设备。若设备只输出客户声音，选择“客户侧音源”。混音通话选择“混合通话”，之后可逐句确认角色。已有音频通过“导入录音”打开，双声道文件可指定客户所在声道。
 3. Python 将 16 kHz PCM 音频流提交至阿里云百炼官方的 **qwen3-asr-flash-realtime**。临时识别文字即时显示，最终句子写入时间轴。结束录音时，后端等待百炼返回最后一句及会话结束事件，再归档音频。双声道分配给两个独立的实时识别会话。[百炼实时语音识别协议](https://help.aliyun.com/zh/model-studio/qwen-asr-realtime-interaction-process)
-4. 点击关键词即可查看关联规则。条款详情提供原文、条款定位、发布日期、生效日期、采集日期及下载入口。客服也可以在“规则知识库”输入问题，并按交易所筛选。
-5. 客户画像从已归为客户的发言中提取关注业务、咨询意向和明确自述的交易经验、资产情况。点击“查看依据”可以定位原话。修改说话人或文字后，画像同步更新。按相同来电号码归集历史咨询，未填号码的通话各自建档。
+4. 点击关键词即可查看关联规则。条款详情提供原文、条款定位、发布日期、生效日期、采集日期及下载入口。客服也可以在“知识库”输入问题，并按来源筛选。
+5. “客户资料”展示客户号、所属营业部、客户经理、投资经验、资产及交易权限；“本次咨询”从客户发言中提取关注业务和咨询意向，点击“查看原话”可定位发言。投资经验、资产与权限使用客户档案数据，转写内容不会修改这些字段。按相同来电号码归集历史咨询，未填号码的通话各自建档。
 6. 在“导入录音”中选择“导入录音 · 本地补录”，可将一小时以内的录音保存在本机，无需百炼密钥。拖动波形下方的进度条，在发言处点击“补录”，起点会自动带入，也可手动调整。点击片段时间或画像依据中的“回听原话”，即可从该句播放。
 7. 在“服务小结”记录已处理事项和下一步，选择“待跟进”后即可在“通话记录”中筛出这次咨询。完成回访后可将其改为“已跟进”。“导出记录”会下载带脱敏号码、服务小结、客户自述和逐句时间的 UTF-8 文本。
+
+### 示例客户资料
+
+目前客户资料仅提供示例，尚未连接真实客户系统。`sample/customer.json` 配置陈女士的 12 位客户号 `012000012345`、石路营业部、示例客户经理王敏、投资经验 2 年 8 个月、总资产 532,000 元，以及 8 项交易权限的开通状态。页面明确显示“示例资料”，新增的真实通话不会自动套用示例客户资料。
+
+该文件也提供两条只读的历史电话记录，启动时按固定 ID 写入，不会因重启重复创建。历史示例仅含文字记录，首页示例通话可以回放录音。客户档案按同一客户归集三次电话记录，点击记录可查看原话与服务小结；列表支持按客户号、营业部和客户经理搜索。交接记录导出包含示例客户资料，投资经验和资产来自客户档案。
 
 ### 百炼配置
 
@@ -59,6 +65,46 @@ py -3 -m venv .venv
 ```powershell
 .\.venv\Scripts\python.exe scripts\sync_knowledge.py
 ```
+
+### 东吴证券官网资料
+
+2026 年 12 月 3 日新增东吴证券官网及其官方投教基地的 **12 份来源资料、22 个业务主题**，与原有交易所规则合并后共 **18 份来源、44 个主题**。页面可按“东吴证券”“上交所”“深交所”筛选，支持关键词检索、收藏、原文快照下载及官网原文跳转。
+
+- [证券经纪线上业务办理](https://www.dwzq.com.cn/main/services/wealth/securitiesEconom/index.html)：权限开通、账户与对账单查询、找回客户号、身份证更新及风险测评。
+- [融资融券](https://www.dwzq.com.cn/main/services/wealth/securitiesFinan/margin/index.html)：开通条件检测、手机预约与临柜办理。
+- [港股通](https://www.dwzq.com.cn/main/services/wealth/securitiesEconom/HKStock/index.html)：办理渠道、个人参与条件和机构申请材料。
+- [股票期权准入条件](https://www.dwzq.com.cn/main/services/wealth/securitiesEconom/shareOption/soGuide/soentry/index.html)、[期权风险参数公示](https://www.dwzq.com.cn/main/services/wealth/securitiesEconom/shareOption/index.html)：个人与机构准入、保证金及风险值、大额出金预约。
+- [替代交易方式公示](https://www.dwzq.com.cn/main/online/disclosure/alternativeTradeMethods/index.html)、[下载中心](https://www.dwzq.com.cn/main/online/download/index.html)：交易故障应对、电话委托、官网软件下载与 SM3 完整性校验。
+- 2026 年 5 月 27 日[逆回购业务名称与期限代码说明](https://edu.dwzq.com.cn/zq/article/12082)、[逆回购资金可用可取及风险说明](https://edu.dwzq.com.cn/zq/article/12083)。
+- 2026 年 11 月 12 日[北交所风险警示与适当性匹配](https://edu.dwzq.com.cn/rdzj/article/12853)、[退市整理期剩余交易日提醒](https://edu.dwzq.com.cn/rdzj/article/12852)，以及 2026 年 6 月 9 日[客户经理代客理财风险案例](https://edu.dwzq.com.cn/fxjs1/article/12209)。
+
+新条目按官网实际正文分段提取，原始 HTML 与 SHA-256 同步保存。未标注发布日期、生效日期的业务页面保持空值，页面显示“官网未标注”；有明确发布日期的投教文章保留原日期。各份来源单独记录采集时间，投教解读和动态业务参数在详情中注明资料类型及适用提示。
+
+更新官网资料时运行以下命令并重启服务。两个采集脚本分别替换自己登记的来源，均会保留另一组资料。
+
+```bash
+.venv/bin/python scripts/sync_dwzq_knowledge.py
+```
+
+### “其他”知识与用户资料导入
+
+知识库内选择“其他”，或访问 `/#library/other`，可添加公开网址、上传文档和图片。每个文件最大 20 MB，单次最多 5 个文件。文档支持 PDF、DOCX、PPTX、TXT、MD、CSV，图片支持 PNG、JPG、WEBP；PDF 最多 40 页，扫描页或文档内图片最多 12 张，正文最多 10 万字。加密或超出限制的资料需要另存、拆分后上传。
+
+服务先读取网页或文档正文，将图片和扫描页作为图片输入，再通过本机官方 `@openai/codex-sdk` 调用已登录的 Codex 提取带标题、关键词、内容及原文定位的知识条目。解析在后台依次进行，页面自动更新状态和结果；失败可重试，服务重启后会恢复未完成的任务。相同文件重复提交会复用已有任务。
+
+“其他”资料与官网快照分别存储：原件在 `runtime/knowledge`，任务及解析结果在 SQLite 的 `knowledge_imports` 表。成功解析后立即参与全库搜索、来源筛选、收藏和通话关联知识推荐，采集脚本更新官网资料时不会覆盖用户上传内容。详情显示用户导入来源、导入时间和原件下载；网址资料另外保留原始网址入口，不将上传内容标为交易所发布的规则。
+
+首次部署需要 Python 依赖及 Node.js 18 以上环境，并执行：
+
+```bash
+.venv/bin/pip install -r requirements.txt
+npm ci
+codex login
+```
+
+服务运行账户需能使用本机 Codex 的现有配置和登录状态。默认调用 `/usr/bin/codex`，其他安装位置可设置 `XIAQING_CODEX_BIN`。SDK 使用只读模式，关闭命令执行、网页搜索、应用和 MCP 工具，上传内容仅作为待解析资料输入。公开网址每次连接和跳转均校验并固定到公网 IP，不读取内网及云元数据地址。
+
+API：`POST /api/knowledge/imports` 接收 multipart 表单的 `url` 或 `file`（二选一），可带 `title`；`GET /api/knowledge/imports` 查看最近导入，`GET /api/knowledge/imports/{id}` 查看状态，`POST /api/knowledge/imports/{id}/retry` 重试失败任务。`GET /api/rules?exchange=其他` 查询已入库内容。
 
 ## 品牌素材
 

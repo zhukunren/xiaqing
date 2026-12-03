@@ -1,0 +1,46 @@
+{
+  "customer_number": "012000012345",
+  "name": "陈女士",
+  "branch": "石路营业部",
+  "account_manager": "王敏",
+  "investment_experience": "2年8个月",
+  "assets_yuan": 532000,
+  "assets_as_of": "2026-12-01",
+  "permissions": [
+    {"name": "创业板", "enabled": true},
+    {"name": "科创板", "enabled": false},
+    {"name": "逆回购", "enabled": true},
+    {"name": "北交所", "enabled": true},
+    {"name": "深港通", "enabled": true},
+    {"name": "沪港通", "enabled": true},
+    {"name": "期权", "enabled": false},
+    {"name": "融资融券", "enabled": false}
+  ],
+  "phone_records": [
+    {
+      "id": "sample-history-repo",
+      "started": "2026-11-26T14:18:00+08:00",
+      "duration_ms": 165000,
+      "note": "咨询逆回购操作入口及历史成交查询，已引导客户查看交易菜单和委托记录。",
+      "followup": "done",
+      "segments": [
+        {"role": "agent", "offset_ms": 0, "text": "您好，这里是东吴证券客服，请问今天需要什么帮助？"},
+        {"role": "customer", "offset_ms": 12000, "text": "我已经开通了逆回购，想找一下操作入口，也想查看之前的成交记录。"},
+        {"role": "agent", "offset_ms": 37000, "text": "请打开交易页面中的国债逆回购菜单。历史委托和成交情况可以在查询菜单里按日期查看。"},
+        {"role": "customer", "offset_ms": 141000, "text": "已经找到了，历史记录也能查到，谢谢。"}
+      ]
+    },
+    {
+      "id": "sample-history-connect",
+      "started": "2026-11-20T09:42:00+08:00",
+      "duration_ms": 108000,
+      "note": "咨询沪港通、深港通权限状态及查询入口，已引导客户查看账户权限页面。",
+      "followup": "done",
+      "segments": [
+        {"role": "customer", "offset_ms": 2000, "text": "您好，我想确认一下沪港通和深港通是不是都已经开通了，在哪里可以看到？"},
+        {"role": "agent", "offset_ms": 20000, "text": "示例账户资料中两项权限均为已开通。您可以在业务办理的账户权限页面分别查看。"},
+        {"role": "customer", "offset_ms": 91000, "text": "看到了，两项都显示已开通，没有其他问题了。"}
+      ]
+    }
+  ]
+}

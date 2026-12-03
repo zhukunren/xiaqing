@@ -27,7 +27,7 @@ def show_when_ready(url):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Soochow customer service workbench")
+    parser = argparse.ArgumentParser(description="客服·营销AI赋能平台")
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--open", action="store_true", help="Open the workbench in the default browser")
     args = parser.parse_args()

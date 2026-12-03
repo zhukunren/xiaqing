@@ -1,11 +1,12 @@
 import {prepareAudio, openSpeech, localRecording} from "./audio.js";
 import {ROLES, FOLLOWUP, PAGES, esc, icon, elapsed, when, empty, button, pageTitle, nav, desk, ruleCard,
-        callRow, exchangeFilters, followupFilters, searchBox, modalHeader, profileFacts} from "./ui.js";
+        callRow, exchangeFilters, followupFilters, searchBox, modalHeader, customerInfo, phoneRecord,
+        libraryInfo, importPanel, importJobs} from "./ui.js?v=20261203-knowledge-import";
 
 const $ = selector => document.querySelector(selector);
 const main = $("#main"), dialog = $("#dialog"), player = $("#player");
 const state = {page:"desk", status:null, call:null, calls:[], live:null, selected:"", related:null, q:"", exchange:"", followup:""};
-let ruleRequest = 0, detailRequest = 0, searchTimer, toastTimer, stream, checkingGateway = false;
+let ruleRequest = 0, detailRequest = 0, searchTimer, toastTimer, importTimer, importStamp="", stream, checkingGateway = false;
 const enc = encodeURIComponent;
 
 async function api(path, method="GET", body) {
@@ -27,12 +28,17 @@ function show(html) {
   dialog.scrollTop=0;
 }
 function close() { if (dialog.open) dialog.close(); }
-function menu(open) { $(".sidebar").classList.toggle("open",open); $("#nav-scrim").hidden=!open; }
+function menu(open) {
+  $(".sidebar").classList.toggle("open",open);
+  $("#nav-scrim").hidden=!open;
+  $(".mobile-menu").setAttribute("aria-expanded", String(open));
+}
 
 function refreshChrome() {
+  main.dataset.page=state.page;
   $("#navigation").innerHTML=nav(state.page,state.status);
   $("#crumb-page").textContent=PAGES[state.page];
-  document.title=PAGES[state.page]+" · 东吴证券";
+  document.title="客服·营销AI赋能平台 · "+PAGES[state.page];
   $("#engine-state").innerHTML=state.status.speech ? '<i class="status-dot"></i>百炼 API 已配置' : '<i class="status-dot" style="background:#af883c"></i>等待配置 API Key';
 }
 function paintWave() {
@@ -129,10 +135,12 @@ function groups() {
 }
 function listPeople() {
   const needle=state.q.trim().toLowerCase();
-  const match=c=>(c.name+c.phone+c.started).toLowerCase().includes(needle);
+  const match=c=>[c.name,c.phone,c.started,c.customer?.customer_number,c.customer?.branch,c.customer?.account_manager]
+    .filter(Boolean).join(" ").toLowerCase().includes(needle);
   const rows=state.page==="calls" ? state.calls.filter(c=>match(c) && (!state.followup || c.followup===state.followup)).map(callRow) : groups().filter(g=>g.some(match)).map(g=>{
     const c=g[0];
-    return `<button class="list-row" data-action="customer" data-value="${esc(c.customer_key)}"><span class="monogram">${esc(Array.from(c.name)[0])}</span><span class="grow"><strong>${esc(c.name)}</strong><small>${esc(c.phone||"未登记号码")} · 最近咨询 ${when(c.started)}</small></span><span class="badge">${c.mode==="sample"?"示例客户":g.length+" 次咨询"}</span>${icon("chevron-right")}</button>`;
+    const record=c.customer;
+    return `<button class="list-row" data-action="customer" data-value="${esc(c.customer_key)}"><span class="monogram">${esc(Array.from(c.name)[0])}</span><span class="grow"><strong>${esc(record?.name||c.name)}${record?`<span class="row-customer-number num">${esc(record.customer_number)}</span>`:""}</strong><small>${record?esc(record.branch)+" · 客户经理 "+esc(record.account_manager)+" · ":""}${esc(c.phone||"未登记号码")}</small><small>最近咨询 ${when(c.started)} · 共 ${g.length} 次电话记录</small></span><span class="badge ${record?.is_demo?"warm":""}">${record?.is_demo?"示例客户":"客户档案"}</span>${icon("chevron-right")}</button>`;
   });
   if($("#list-results")) $("#list-results").innerHTML=rows.join("") || empty("没有符合条件的记录。");
   if($("#people-count")) $("#people-count").textContent=rows.length+(state.page==="calls"?" 次通话":" 位客户");
@@ -147,14 +155,15 @@ async function loadRules() {
   const dest=$("#list-results");
   if(!dest) return;
   dest.innerHTML=visible.length ? `<div class="rule-grid">${visible.map(ruleCard).join("")}</div>` :
-    empty(page==="saved" && !state.status.favorites.length ? "在条款详情中点击收藏，即可在此查阅。" : "没有匹配的条款，请更换关键词或交易所。","book-open");
+    empty(page==="saved" && !state.status.favorites.length ? "在知识详情中点击收藏，即可在此查阅。" : page==="library" && state.exchange==="其他" && !state.q ? "解析完成的资料会显示在这里，可通过上方入口添加。" : "没有匹配的资料，请更换关键词或来源。","book-open");
   $("#result-count").textContent=visible.length+" 条";
 }
 async function route() {
   const name=location.hash.slice(1);
-  state.page=Object.hasOwn(PAGES,name)?name:"desk";
+  state.page=name==="library/other"?"library":Object.hasOwn(PAGES,name)?name:"desk";
   const page=state.page;
-  menu(false); close(); state.q=""; state.exchange=""; state.followup="";
+  clearTimeout(importTimer);importStamp="";
+  menu(false); close(); state.q=""; state.exchange=name==="library/other"?"其他":""; state.followup="";
   if(page!=="desk") player.pause();
   refreshChrome(); window.scrollTo(0,0);
   if(page==="desk") {
@@ -173,31 +182,106 @@ async function route() {
     return;
   }
   if(page==="library" || page==="saved") {
-    const details=page==="library"?"检索上海证券交易所、深圳证券交易所正式发布的业务条款。":"集中查阅已收藏的交易所规则。";
-    main.innerHTML=pageTitle(PAGES[page],details) +
-      `<div class="library-info"><span>${icon("library-big")}<b>${state.status.sources}</b> 份官方文件</span><span><b>${state.status.entries}</b> 个业务主题</span><span>${icon("clock-3")} 采集于 ${state.status.fetched_at.slice(0,10)}</span></div>
-      <section class="card list-card"><div class="card-bar"><h2 class="section-title">${page==="saved"?"收藏条款":"业务条款"}</h2><span id="result-count" class="count-text"></span></div>
-      <div class="toolbar">${searchBox("输入关键词、业务问题或条款内容")}<div id="filters">${exchangeFilters("")}</div></div><div id="list-results"></div></section>`;
-    await loadRules(); return;
+    state.status=await api("status");
+    if(page!==state.page) return;
+    refreshChrome();
+    const details=page==="library"?"统一检索交易所规则、官网业务资料与自己添加的知识。":"集中查阅已收藏的规则与业务资料。";
+    main.innerHTML=pageTitle(PAGES[page],details,page==="library"?button("show-other","添加资料","plus","btn primary"):"") +
+      `<div class="library-info" id="knowledge-stats">${libraryInfo(state.status)}</div>
+      <section class="card list-card"><div class="card-bar"><h2 class="section-title">${page==="saved"?"收藏资料":"业务知识"}</h2><span id="result-count" class="count-text"></span></div>
+      <div class="toolbar">${searchBox("输入关键词、业务问题或条款内容")}<div id="filters">${exchangeFilters(state.exchange)}</div></div>${page==="library"?importPanel(state.exchange==="其他"):""}<div id="list-results"></div></section>`;
+    await loadRules();
+    if(page==="library" && state.exchange==="其他") await refreshImports();
+    return;
   }
   const calls=await api("calls");
   if(page!==state.page) return;
   state.calls=calls;
-  main.innerHTML=pageTitle(PAGES[page], page==="calls"?"回放录音，查阅或校对历史通话。":"按来电号码归集咨询记录，查看客户自述与历次关注事项。")+
+  main.innerHTML=pageTitle(PAGES[page], page==="calls"?"回放录音，查阅或校对历史通话。":"查阅客户资料、交易权限、资产与历次电话记录。")+
     `<section class="card list-card"><div class="card-bar"><h2 class="section-title">${page==="calls"?"通话列表":"客户列表"}</h2><span class="count-text" id="people-count"></span></div>
-    <div class="toolbar">${searchBox("搜索客户称呼、日期或号码尾号")}${page==="calls"?'<div id="followup-filters">'+followupFilters("")+'</div>':""}</div><div id="list-results"></div></section>`;
+    <div class="toolbar">${searchBox("搜索客户号、姓名、营业部、客户经理或电话")}${page==="calls"?'<div id="followup-filters">'+followupFilters("")+'</div>':""}</div><div id="list-results"></div></section>`;
   listPeople();
 }
 
 async function ruleDialog(id) {
   const r=await api("rules/"+enc(id)), d=r.doc;
   const saved=state.status.favorites.includes(id);
-  show(modalHeader("条款详情")+`<span class="exchange ${d.exchange==="深交所"?"sz":""}">${icon("landmark")} ${d.exchange}</span><h3 class="details-title">${esc(r.title)}</h3>
-    <div class="source-title">${esc(d.title)}</div>${r.clauses.map(c=>`<div class="provision"><strong>${esc(c.ref)}</strong><p>${esc(c.text)}</p></div>`).join("")}
-    <dl class="source-meta"><dt>发布日期</dt><dd>${d.published}</dd><dt>生效日期</dt><dd>${d.effective}</dd><dt>采集时间</dt><dd>${when(r.fetched_at)}（北京时间）</dd></dl>
-    <div class="dialog-actions">${button("favorite",saved?"取消收藏":"收藏条款","bookmark","btn",id)}
+  const company=d.exchange==="东吴证券";
+  const other=d.exchange==="其他";
+  show(modalHeader(other?"知识详情":company?"业务资料详情":"条款详情")+`<span class="exchange ${other?"other":company?"dw":d.exchange==="深交所"?"sz":""}">${icon(other?"book-open-text":"landmark")} ${esc(d.exchange)}</span><h3 class="details-title">${esc(r.title)}</h3>
+    <div class="source-title">${esc(d.title)}${d.kind?" · "+esc(d.kind):""}</div>${d.note?`<p class="source-note">${esc(d.note)}</p>`:""}${r.clauses.map(c=>`<div class="provision"><strong>${esc(c.ref)}</strong><p>${esc(c.text)}</p></div>`).join("")}
+    <dl class="source-meta">${other?`<dt>原始资料</dt><dd>${esc(d.original_name)}</dd>`:""}<dt>发布日期</dt><dd>${esc(d.published||(other?"原资料未标注":"官网未标注"))}</dd>${(!company&&!other)||d.effective?`<dt>生效日期</dt><dd>${esc(d.effective||"未标注")}</dd>`:""}<dt>${other?"导入时间":"采集时间"}</dt><dd>${when(r.fetched_at)}（北京时间）</dd></dl>
+    <div class="dialog-actions">${button("favorite",saved?"取消收藏":company||other?"收藏资料":"收藏条款","bookmark","btn",id)}
     <a class="btn" href="/api/sources/${enc(d.id)}/original" download>${icon("download")}下载原件</a>
-    <a class="btn primary" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${icon("external-link")}交易所原文</a></div>`);
+    ${d.url?`<a class="btn primary" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${icon("external-link")}${other?"原始网址":company?"官网原文":"交易所原文"}</a>`:""}</div>`);
+}
+
+async function setKnowledgeSource(value) {
+  clearTimeout(importTimer);importStamp="";
+  state.exchange=value;
+  $("#filters").innerHTML=exchangeFilters(value);
+  if(state.page==="library") {
+    history.replaceState(null,"",value==="其他"?"#library/other":"#library");
+    $("#knowledge-other").hidden=value!=="其他";
+  }
+  await loadRules();
+  if(state.page==="library" && value==="其他") await refreshImports();
+}
+
+async function refreshImports() {
+  clearTimeout(importTimer);
+  if(state.page!=="library" || state.exchange!=="其他") return;
+  try {
+    const jobs=await api("knowledge/imports");
+    if(state.page!=="library" || state.exchange!=="其他" || !$("#knowledge-import-jobs")) return;
+    $("#knowledge-import-jobs").innerHTML=importJobs(jobs);
+    const stamp=JSON.stringify(jobs.map(job=>[job.id,job.status,job.phase]));
+    if(stamp!==importStamp) {
+      importStamp=stamp;
+      state.status=await api("status");
+      refreshChrome();
+      if($("#knowledge-stats")) $("#knowledge-stats").innerHTML=libraryInfo(state.status);
+      await loadRules();
+    }
+    if(jobs.some(job=>["queued","parsing"].includes(job.status))) importTimer=setTimeout(refreshImports,1800);
+  } catch {
+    if(state.page==="library" && state.exchange==="其他") importTimer=setTimeout(refreshImports,5000);
+  }
+}
+
+function knowledgeImportDialog(kind) {
+  const web=kind==="url",image=kind==="image";
+  show(modalHeader(web?"添加网址":image?"上传图片":"上传文档")+`<form id="knowledge-import-form" data-kind="${kind}">
+    <p class="dialog-note">提交后会自动解析并添加到“其他”知识，可在导入记录中查看进度。</p>
+    <label class="field">资料标题（选填）<input name="knowledge-title" maxlength="120" placeholder="留空时自动提取标题" autocomplete="off"></label>
+    ${web?'<label class="field">资料网址<input name="knowledge-url" type="url" required maxlength="2000" placeholder="https://…" autocomplete="off"><small>支持无需登录即可访问的公开网页或文档链接。</small></label>':`<label class="field file-box">${image?"选择图片":"选择文档"}<input name="knowledge-files" type="file" multiple required accept="${image?".png,.jpg,.jpeg,.webp":".pdf,.docx,.pptx,.txt,.md,.csv"}"><small>${image?"PNG、JPG、WEBP，请选择文字清晰的图片。":"PDF、DOCX、PPTX、TXT、MD、CSV。PDF 最多 40 页，扫描页或文档内图片最多 12 张。"}<br>每个文件最大 20 MB，单次最多 5 个文件。</small></label>`}
+    <p class="notice" id="knowledge-import-error" role="alert"></p><div class="dialog-actions">${button("close","取消","","btn")}<button class="btn primary" type="submit">${icon(web?"external-link":"upload")}提交解析</button></div></form>`);
+}
+
+async function submitKnowledge(form) {
+  const submit=form.querySelector('[type="submit"]'),error=$("#knowledge-import-error");
+  const values=new FormData(form),web=form.dataset.kind==="url";
+  const files=web?[]:[...form.querySelector('[name="knowledge-files"]').files];
+  let accepted=0;
+  submit.disabled=true;error.textContent="";
+  try {
+    if(!web && (!files.length || files.length>5)) throw new Error("请选择 1 至 5 个文件。");
+    if(files.some(file=>file.size>20*1024*1024)) throw new Error("单个文件不能超过 20 MB。");
+    for(const file of web?[null]:files) {
+      const body=new FormData();
+      body.set("title",values.get("knowledge-title")||"");
+      if(web) body.set("url",values.get("knowledge-url"));else body.set("file",file);
+      await api("knowledge/imports","POST",body);
+      accepted++;
+    }
+    if(form.isConnected) close();
+    if(state.page==="library") await setKnowledgeSource("其他");
+    toast(`已提交 ${accepted} 份资料，解析完成后自动入库。`);
+  } catch(e) {
+    if(form.isConnected) error.textContent=(accepted?`已提交 ${accepted} 份资料。`:"")+e.message;
+    else toast(e.message);
+    if(accepted) await refreshImports();
+  } finally {submit.disabled=false;}
 }
 async function favorite(id) {
   const saved=!state.status.favorites.includes(id);
@@ -223,7 +307,7 @@ function evidence() {
     if(!unique.has(r.id)) unique.set(r.id,{...r,fields:[]});
     unique.get(r.id).fields.push(r.field);
   }
-  show(modalHeader("客户画像依据")+'<p class="dialog-note">以下信息取自本次通话中已标记为客户的发言。</p>'+
+  show(modalHeader("本次咨询原话")+'<p class="dialog-note">以下为本次通话中的客户发言。客户资料中的投资经验、资产和交易权限以客户档案记录为准。</p>'+
     ([...unique.values()].map(r=>`<div class="provision"><strong>${elapsed(r.offset_ms)} · ${esc(r.fields.join("、"))}</strong><p>${esc(r.text)}</p>${button("locate",state.call.audio?"回听原话":"定位原话",state.call.audio?"play":"text-quote","link-btn",r.id)}</div>`).join("")||
      empty("尚无可归属的客户发言。混合录音可先校对片段角色。","text-quote")));
 }
@@ -249,8 +333,8 @@ function reviewDialog() {
 async function customer(id) {
   const data=await api("customers/"+enc(id));
   const c=data.calls[0];
-  show(modalHeader(c.name+" · 客户档案")+`<p class="dialog-note">${esc(c.phone||"未登记号码")} · 共 ${data.calls.length} 次咨询</p>
-    <dl class="facts">${profileFacts(data.profile)}</dl><h3 class="section-title" style="margin:19px 0 8px">历史通话</h3>${data.calls.map(callRow).join("")}`);
+  show(`<div class="customer-dossier">${modalHeader(c.name+" · 客户档案")}<p class="dialog-note">${data.customer?.is_demo?'<span class="badge warm">示例资料</span> ':""}共 ${data.calls.length} 次电话记录</p>
+    ${customerInfo(data.customer,c)}<section class="dossier-history"><h3 class="section-title">电话记录</h3><div class="phone-records">${data.calls.map(c=>phoneRecord(c)).join("")}</div></section></div>`);
 }
 function editSegment(id) {
   const row=state.call.segments.find(s=>s.id===id);
@@ -259,7 +343,7 @@ function editSegment(id) {
   show(modalHeader(row?"校对转写":"补录通话片段")+`<form id="edit-form" data-id="${esc(id||"")}"><label class="field">说话人<select name="role">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${(row?.role||"customer")===k?"selected":""}>${v}</option>`).join("")}</select></label>
     ${state.call.audio?`<label class="field">片段起点（秒）<input type="number" name="offset" min="0" max="${state.call.duration_ms/1000}" step="0.001" value="${Math.min(position,state.call.duration_ms)/1000}" required></label>`:""}
     <label class="field">发言内容<textarea name="text" maxlength="3000" required placeholder="输入客户或坐席的原话">${esc(row?.text||"")}</textarea></label>
-    <p class="dialog-note">保存后将重新提取关键词并更新客户画像。</p><div class="dialog-actions">${button("close","取消","","btn")}<button class="btn primary" type="submit">保存片段</button></div></form>`);
+    <p class="dialog-note">保存后将更新关键词与本次咨询内容。</p><div class="dialog-actions">${button("close","取消","","btn")}<button class="btn primary" type="submit">保存片段</button></div></form>`);
 }
 
 function layoutOptions(mode) {
@@ -362,8 +446,8 @@ async function dispatch(action,value) {
     case "close": close();break;
     case "promo":
       player.pause();
-      show(modalHeader("客户服务工作台 · 产品演示")+`<video class="promo-video" controls playsinline preload="metadata" aria-label="三分钟中文产品宣传片" poster="/media/soochow-workbench-cover.jpg" src="/media/soochow-workbench.mp4"></video>
-        <div class="dialog-actions"><a class="btn" href="/media/soochow-workbench.mp4" download="东吴证券客户服务工作台宣传片.mp4">${icon("download")}下载宣传片</a></div>`);
+      show(modalHeader("客服·营销AI赋能平台 · 产品演示")+`<video class="promo-video" controls playsinline preload="metadata" aria-label="三分钟中文产品宣传片" poster="/media/soochow-workbench-cover.jpg" src="/media/soochow-workbench.mp4"></video>
+        <div class="dialog-actions"><a class="btn" href="/media/soochow-workbench.mp4" download="客服·营销AI赋能平台宣传片.mp4">${icon("download")}下载宣传片</a></div>`);
       break;
     case "new-mic": newDialog("mic");break;
     case "new-file": newDialog("file");break;
@@ -376,7 +460,10 @@ async function dispatch(action,value) {
     case "customer": await customer(value);break;
     case "open-call": await visitCall(value);break;
     case "keyword": await keyword(value);break;
-    case "exchange": state.exchange=value;$("#filters").innerHTML=exchangeFilters(value);await loadRules();break;
+    case "exchange": await setKnowledgeSource(value);break;
+    case "show-other": await setKnowledgeSource("其他");$("#knowledge-other").scrollIntoView({block:"nearest",behavior:"smooth"});break;
+    case "import-knowledge": knowledgeImportDialog(value);break;
+    case "retry-import": await api("knowledge/imports/"+enc(value)+"/retry","POST");await refreshImports();toast("已重新提交解析。");break;
     case "add": editSegment("");break;
     case "edit": editSegment(value);break;
     case "copy": {
@@ -400,8 +487,9 @@ document.addEventListener("click",event=>{
 });
 document.addEventListener("submit",async event=>{
   const form=event.target;
-  if(!["edit-form","call-form","review-form"].includes(form.id)) return;
+  if(!["edit-form","call-form","review-form","knowledge-import-form"].includes(form.id)) return;
   event.preventDefault();
+  if(form.id==="knowledge-import-form"){await submitKnowledge(form);return;}
   if(form.id==="call-form"){await startCall(form);return;}
   const submit=form.querySelector('[type="submit"]'); submit.disabled=true;
   try{
@@ -445,6 +533,11 @@ document.addEventListener("change",event=>{
 dialog.addEventListener("click",event=>{if(event.target===dialog)close();});
 dialog.addEventListener("close",()=>dialog.querySelector("video")?.pause());
 $("#nav-scrim").addEventListener("click",()=>menu(false));
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape" && $(".sidebar").classList.contains("open")) {
+    menu(false); $(".mobile-menu").focus();
+  }
+});
 window.addEventListener("hashchange",()=>route().catch(e=>toast(e.message)));
 window.addEventListener("resize",paintWave);
 for(const type of ["timeupdate","play","pause","ended","seeked","loadedmetadata"]) player.addEventListener(type,playbackState);

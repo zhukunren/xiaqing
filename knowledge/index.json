@@ -1,7 +1,8 @@
 {
-  "fetched_at": "2026-12-02T15:12:41+08:00",
+  "fetched_at": "2026-12-03T11:05:10+08:00",
   "sources": [
     {
+      "fetched_at": "2026-12-02T15:12:41+08:00",
       "exchange": "上交所",
       "title": "上海证券交易所交易规则（2026年修订）",
       "url": "https://www.sse.com.cn/lawandrules/sselawsrules2025/stocks/exchange/c/c_20260424_10816482.shtml",
@@ -14,6 +15,7 @@
       "sha256": "fc922c433438b2636cb631eab25cca405209712acbb6aaded768c45456ff8888"
     },
     {
+      "fetched_at": "2026-12-02T15:12:41+08:00",
       "exchange": "深交所",
       "title": "深圳证券交易所交易规则（2026年修订）",
       "url": "https://www.szse.cn/lawrules/rule/trade/current/t20260424_620190.html",
@@ -26,6 +28,7 @@
       "sha256": "9b66f8b0db70f84a25ef1ccb4ee2351001724e408117552d75f6d8993483c586"
     },
     {
+      "fetched_at": "2026-12-02T15:12:41+08:00",
       "exchange": "深交所",
       "title": "深圳证券交易所创业板投资者适当性管理实施办法（2020年修订）",
       "url": "https://www.szse.cn/lawrules/rule/allrules/bussiness/t20200427_576495.html",
@@ -38,6 +41,7 @@
       "sha256": "42f837db22eaf216eaf7c54d9605190a25489feebf838b59860378649cccc6f2"
     },
     {
+      "fetched_at": "2026-12-02T15:12:41+08:00",
       "exchange": "上交所",
       "title": "上海市场首次公开发行股票网上发行实施细则（2025年3月修订）",
       "url": "https://www.sse.com.cn/lawandrules/sselawsrules2025/stocks/issue/c/c_20250515_10778982.shtml",
@@ -50,6 +54,7 @@
       "sha256": "5179cb5173db1b5f49bb06641b234425fbb61ef1e7f8615fc8927b9765cc9fe4"
     },
     {
+      "fetched_at": "2026-12-02T15:12:41+08:00",
       "exchange": "上交所",
       "title": "关于调整融资保证金比例等相关安排的通知",
       "url": "https://www.sse.com.cn/lawandrules/sselawsrules2025/trade/specific/margin/c/c_20261122_10838633.shtml",
@@ -62,6 +67,7 @@
       "sha256": "6e58d486df480f1db540e4688b855cb4f948bc23f6673bf0bd0a45f60046072a"
     },
     {
+      "fetched_at": "2026-12-02T15:12:41+08:00",
       "exchange": "深交所",
       "title": "关于调整融资保证金比例等相关安排的通知",
       "url": "https://www.szse.cn/disclosure/notice/t20261122_623985.html",
@@ -72,6 +78,193 @@
       "page": "szse-margin-049c022d2d30516b.html",
       "file_url": "https://www.szse.cn/disclosure/notice/t20261122_623985.html",
       "sha256": "049c022d2d30516b0bc27bd1c2bdf98a159de27b2a9aaaa903edfd5f04d6a3f7"
+    },
+    {
+      "id": "dw-brokerage",
+      "exchange": "东吴证券",
+      "publisher": "东吴证券",
+      "kind": "官网业务指南",
+      "title": "东吴证券官网 · 证券经纪线上业务办理",
+      "url": "https://www.dwzq.com.cn/main/services/wealth/securitiesEconom/index.html",
+      "published": null,
+      "effective": null,
+      "original": "dw-brokerage-e470de9fd4a38bd4.html",
+      "page": "dw-brokerage-e470de9fd4a38bd4.html",
+      "file_url": "https://www.dwzq.com.cn/main/services/wealth/securitiesEconom/index.html",
+      "sha256": "e470de9fd4a38bd47d8a9e33034d1ffe98267f617aa213274a5d73670d2751bb",
+      "fetched_at": "2026-12-03T11:05:10+08:00"
+    },
+    {
+      "id": "dw-margin",
+      "exchange": "东吴证券",
+      "publisher": "东吴证券",
+      "kind": "官网业务指南",
+      "title": "东吴证券官网 · 融资融券开户流程",
+      "url": "https://www.dwzq.com.cn/main/services/wealth/securitiesFinan/margin/index.html",
+      "published": null,
+      "effective": null,
+      "original": "dw-margin-af4c7c33490932cd.html",
+      "page": "dw-margin-af4c7c33490932cd.html",
+      "file_url": "https://www.dwzq.com.cn/main/services/wealth/securitiesFinan/margin/index.html",
+      "sha256": "af4c7c33490932cd26bc0acfdf03eba82cf6077ff154d9289479931443ae0e60",
+      "fetched_at": "2026-12-03T11:05:10+08:00"
+    },
+    {
+      "id": "dw-hk-stock",
+      "exchange": "东吴证券",
+      "publisher": "东吴证券",
+      "kind": "官网业务指南",
+      "title": "东吴证券官网 · 港股通开通方式与参与条件",
+      "url": "https://www.dwzq.com.cn/main/services/wealth/securitiesEconom/HKStock/index.html",
+      "published": null,
+      "effective": null,
+      "original": "dw-hk-stock-4430217b3fc1cb17.html",
+      "page": "dw-hk-stock-4430217b3fc1cb17.html",
+      "file_url": "https://www.dwzq.com.cn/main/services/wealth/securitiesEconom/HKStock/index.html",
+      "sha256": "4430217b3fc1cb17e288ed3216a8989cd18eb97f418bdd94977954f5f3df00d2",
+      "fetched_at": "2026-12-03T11:05:10+08:00"
+    },
+    {
+      "id": "dw-options-access",
+      "exchange": "东吴证券",
+      "publisher": "东吴证券",
+      "kind": "官网业务指南",
+      "title": "东吴证券官网 · 股票期权准入条件",
+      "url": "https://www.dwzq.com.cn/main/services/wealth/securitiesEconom/shareOption/soGuide/soentry/index.html",
+      "published": null,
+      "effective": null,
+      "original": "dw-options-access-1ef77760b8ec8de9.html",
+      "page": "dw-options-access-1ef77760b8ec8de9.html",
+      "file_url": "https://www.dwzq.com.cn/main/services/wealth/securitiesEconom/shareOption/soGuide/soentry/index.html",
+      "sha256": "1ef77760b8ec8de9211359ed153b67458ef8c594976504708541147232e07e38",
+      "fetched_at": "2026-12-03T11:05:10+08:00"
+    },
+    {
+      "id": "dw-options-risk",
+      "exchange": "东吴证券",
+      "publisher": "东吴证券",
+      "kind": "业务参数公示",
+      "title": "东吴证券官网 · 股票期权风险参数公示",
+      "url": "https://www.dwzq.com.cn/main/services/wealth/securitiesEconom/shareOption/index.html",
+      "published": null,
+      "effective": null,
+      "original": "dw-options-risk-85b818a92423e566.html",
+      "page": "dw-options-risk-85b818a92423e566.html",
+      "file_url": "https://www.dwzq.com.cn/main/services/wealth/securitiesEconom/shareOption/index.html",
+      "sha256": "85b818a92423e566f74ec3b78ac7687554992fd5c95dfb108437915c3d5981f2",
+      "note": "本条为官网采集时点的业务参数，实际办理时请核对官网最新公示。",
+      "fetched_at": "2026-12-03T11:05:10+08:00"
+    },
+    {
+      "id": "dw-alternatives",
+      "exchange": "东吴证券",
+      "publisher": "东吴证券",
+      "kind": "官网服务公示",
+      "title": "东吴证券官网 · 投资者可采取的替代交易方式公示",
+      "url": "https://www.dwzq.com.cn/main/online/disclosure/alternativeTradeMethods/index.html",
+      "published": null,
+      "effective": null,
+      "original": "dw-alternatives-7f10ff76fcb23173.html",
+      "page": "dw-alternatives-7f10ff76fcb23173.html",
+      "file_url": "https://www.dwzq.com.cn/main/online/disclosure/alternativeTradeMethods/index.html",
+      "sha256": "7f10ff76fcb23173fc31a9f6f0c73ddb452cc8757382517e9ebe48ab67fbbd06",
+      "fetched_at": "2026-12-03T11:05:10+08:00"
+    },
+    {
+      "id": "dw-download",
+      "exchange": "东吴证券",
+      "publisher": "东吴证券",
+      "kind": "官网业务指南",
+      "title": "东吴证券官网 · 下载中心",
+      "url": "https://www.dwzq.com.cn/main/online/download/index.html",
+      "published": null,
+      "effective": null,
+      "original": "dw-download-50417944c86e5f8b.html",
+      "page": "dw-download-50417944c86e5f8b.html",
+      "file_url": "https://www.dwzq.com.cn/main/online/download/index.html",
+      "sha256": "50417944c86e5f8b713517e218b081c751f170f20185a56a8e66c72b3ed9e870",
+      "note": "软件名称和版本为采集时点快照，请通过官网原文获取最新版本。",
+      "fetched_at": "2026-12-03T11:05:10+08:00"
+    },
+    {
+      "id": "dw-repo-info",
+      "exchange": "东吴证券",
+      "publisher": "东吴证券",
+      "kind": "投资者教育",
+      "title": "知识速递 | “国债逆回购”更名为“通用回购逆回购”，投资者需要知道的事（中）",
+      "url": "https://edu.dwzq.com.cn/zq/article/12082",
+      "published": "2026-05-27",
+      "effective": null,
+      "original": "dw-repo-info-b6a654d526d6ac47.html",
+      "page": "dw-repo-info-b6a654d526d6ac47.html",
+      "file_url": "https://edu.dwzq.com.cn/zq/article/12082",
+      "sha256": "b6a654d526d6ac478e60a5063777f0f596fb72c412f74ed51825b5fdf48dbfbb",
+      "note": "本条为东吴证券投教解读，发布日期见下方；业务办理请核对适用的现行规则。",
+      "fetched_at": "2026-12-03T11:05:10+08:00"
+    },
+    {
+      "id": "dw-repo-risk",
+      "exchange": "东吴证券",
+      "publisher": "东吴证券",
+      "kind": "投资者教育",
+      "title": "知识速递 | “国债逆回购”更名为“通用回购逆回购”，投资者需要知道的事（下）",
+      "url": "https://edu.dwzq.com.cn/zq/article/12083",
+      "published": "2026-05-27",
+      "effective": null,
+      "original": "dw-repo-risk-7e7179a295c02c66.html",
+      "page": "dw-repo-risk-7e7179a295c02c66.html",
+      "file_url": "https://edu.dwzq.com.cn/zq/article/12083",
+      "sha256": "7e7179a295c02c66a152666956e8db86a09a2b9fcc18116c7ac38741fdab9ff0",
+      "note": "本条为东吴证券投教解读，发布日期见下方；业务办理请核对适用的现行规则。",
+      "fetched_at": "2026-12-03T11:05:10+08:00"
+    },
+    {
+      "id": "dw-bse-risk",
+      "exchange": "东吴证券",
+      "publisher": "东吴证券",
+      "kind": "投资者教育",
+      "title": "北交所风险警示与退市整理股票交易规定解读 | 第七期：新规要点之风险揭示与适当性匹配须落实",
+      "url": "https://edu.dwzq.com.cn/rdzj/article/12853",
+      "published": "2026-11-12",
+      "effective": null,
+      "original": "dw-bse-risk-6c8e4c1e390c62a6.html",
+      "page": "dw-bse-risk-6c8e4c1e390c62a6.html",
+      "file_url": "https://edu.dwzq.com.cn/rdzj/article/12853",
+      "sha256": "6c8e4c1e390c62a6d49b92ad19eb14ae21893923fce1d1bcff7757493e8c2810",
+      "note": "本条为东吴证券投教解读，发布日期见下方；业务办理请核对适用的现行规则。",
+      "fetched_at": "2026-12-03T11:05:10+08:00"
+    },
+    {
+      "id": "dw-bse-delisting",
+      "exchange": "东吴证券",
+      "publisher": "东吴证券",
+      "kind": "投资者教育",
+      "title": "北交所风险警示与退市整理股票交易规定解读 | 第六期：新规要点之退市整理期倒计时须紧盯",
+      "url": "https://edu.dwzq.com.cn/rdzj/article/12852",
+      "published": "2026-11-12",
+      "effective": null,
+      "original": "dw-bse-delisting-55e0b351b3ace702.html",
+      "page": "dw-bse-delisting-55e0b351b3ace702.html",
+      "file_url": "https://edu.dwzq.com.cn/rdzj/article/12852",
+      "sha256": "55e0b351b3ace702f40951c6358b2a7ad036080b61ec9117635ee671d0cc6f28",
+      "note": "本条为东吴证券投教解读，发布日期见下方；业务办理请核对适用的现行规则。",
+      "fetched_at": "2026-12-03T11:05:10+08:00"
+    },
+    {
+      "id": "dw-manager-risk",
+      "exchange": "东吴证券",
+      "publisher": "东吴证券",
+      "kind": "投资者教育",
+      "title": "12386服务平台投资者保护案例 | 第七期：警惕券商客户经理代客理财违规行为",
+      "url": "https://edu.dwzq.com.cn/fxjs1/article/12209",
+      "published": "2026-06-09",
+      "effective": null,
+      "original": "dw-manager-risk-78beb5fa93a20e56.html",
+      "page": "dw-manager-risk-78beb5fa93a20e56.html",
+      "file_url": "https://edu.dwzq.com.cn/fxjs1/article/12209",
+      "sha256": "78beb5fa93a20e5672e993cba2b9c9c5b824df6c00e47891751011e51b16baf9",
+      "note": "本条为东吴证券投教解读，发布日期见下方；业务办理请核对适用的现行规则。",
+      "fetched_at": "2026-12-03T11:05:10+08:00"
     }
   ],
   "entries": [
@@ -488,6 +681,405 @@
         {
           "ref": "四、",
           "text": "本通知自2026年11月30日起施行。《关于调整融资保证金比例的通知》（深证上〔2026〕31号）同时废止。"
+        }
+      ]
+    },
+    {
+      "id": "dw-online-permissions",
+      "source": "dw-brokerage",
+      "title": "东吴秀财可在线办理哪些交易权限",
+      "tags": [
+        "权限开通",
+        "科创板",
+        "创业板",
+        "北交所",
+        "港股通",
+        "可转债",
+        "新三板",
+        "公募REITs"
+      ],
+      "clauses": [
+        {
+          "ref": "线上业务／权限开通",
+          "text": "· 北交所权限开通\n· 新三板权限开通\n· 创业板开通\n· 科创板开通\n· 沪港通开通\n· 深港通开通\n· 报价回购权限开通\n· 可转债权限开通\n· 风险警示权限开通\n· 退市板块权限开通\n· 公司债及企业债交易权限开通\n· 公募REITs基金交易权限开通\n· 退市整理可转债权限开通\n· 退市整理权限开通"
+        }
+      ]
+    },
+    {
+      "id": "dw-account-query",
+      "source": "dw-brokerage",
+      "title": "账户信息、股东账户、对账单及电子协议查询",
+      "tags": [
+        "账户查询",
+        "对账单",
+        "电子协议",
+        "股东账户"
+      ],
+      "clauses": [
+        {
+          "ref": "线上业务／账户管理",
+          "text": "· 账户信息查询\n· 股东账户开通\n· 对账单\n· 电子协议查询"
+        }
+      ]
+    },
+    {
+      "id": "dw-personal-data",
+      "source": "dw-brokerage",
+      "title": "找回客户号、更新身份证、风险测评及三方存管",
+      "tags": [
+        "账户查询",
+        "资料更新",
+        "风险评估",
+        "三方存管",
+        "客户号"
+      ],
+      "clauses": [
+        {
+          "ref": "线上业务／个人信息",
+          "text": "· 风险测评\n· 资料更新\n· 身份证更新\n· 三方存管银行\n· 找回客户号"
+        }
+      ]
+    },
+    {
+      "id": "dw-margin-appointment",
+      "source": "dw-margin",
+      "title": "融资融券开通条件检测与手机预约",
+      "tags": [
+        "融资融券",
+        "权限开通",
+        "预约开户",
+        "东吴秀财"
+      ],
+      "clauses": [
+        {
+          "ref": "开户流程／条件检测及预约",
+          "text": "01\n检测开通条件\n客户可以登录东吴秀财APP，检测是否符合融资融券开通条件\n东吴秀财APP首页\n融资融券\n检测开通条件\n02\n手机预约开户\n满足开通条件后，客户可以通过东吴秀财APP进行开户预约\n东吴秀财APP首页\n融资融券\n两融预约开户"
+        }
+      ]
+    },
+    {
+      "id": "dw-margin-counter",
+      "source": "dw-margin",
+      "title": "融资融券营业部临柜办理时间和材料",
+      "tags": [
+        "融资融券",
+        "开户",
+        "临柜",
+        "办理时间",
+        "身份证"
+      ],
+      "clauses": [
+        {
+          "ref": "开户流程／营业部临柜办理",
+          "text": "营业部临柜办理\n预约成功后，请客户在交易日9:00-16:00携带本人有效身份证件，前往预约的营业部临柜办理两融开户\n营业部进行投资者资格审查\n征信评级\n现场开户进行双录\n投资者教育及风险揭示\n签署适当性相关协议、融资融券合同等"
+        }
+      ]
+    },
+    {
+      "id": "dw-hk-opening",
+      "source": "dw-hk-stock",
+      "title": "沪港通、深港通开通渠道与需临柜办理的人群",
+      "tags": [
+        "港股通",
+        "权限开通",
+        "营业部",
+        "老年客户",
+        "机构客户"
+      ],
+      "clauses": [
+        {
+          "ref": "开通方式",
+          "text": "开通方式\n申请港股通交易权限需先开通东吴证券上海/深圳A股股东账户。\n手机端\n手机端\n登录东吴秀财APP\n首页上方点击掌厅\n沪港通/深港通开通\n电脑端\n电脑端\n登录东吴秀财金融终端\n进入沪港通/深港通\n点击权限开通\n营业部现场\n营业部现场\n账户本人携带有效身份\n证件至营业部临柜办理\n注：机构投资者和70周岁以上(含70周岁)个人投资者需前往营业部现场办理。"
+        }
+      ]
+    },
+    {
+      "id": "dw-hk-personal",
+      "source": "dw-hk-stock",
+      "title": "港股通个人投资者资产、测评及知识测试要求",
+      "tags": [
+        "港股通",
+        "权限开通",
+        "资产门槛",
+        "风险评估",
+        "投资者适当性",
+        "知识测试"
+      ],
+      "clauses": [
+        {
+          "ref": "参与条件／个人投资者",
+          "text": "个人投资者\n证券账户及资金账户资产在申请开通权限前二十个交易日日均不低于人民币50万元，不包括其通过融资融券交易融入的资金和证券\n已填写《投资者风险承受能力评估问卷》（两年内），风险测评结果≥C4\n通过《港股通投资者知识测试问卷》测试，得分≥80分\n签署《沪/深港通下的港股通交易风险揭示书》\n签署《沪/深港通下的港股通委托协议》"
+        }
+      ]
+    },
+    {
+      "id": "dw-hk-institution",
+      "source": "dw-hk-stock",
+      "title": "港股通机构投资者申请材料与适当性要求",
+      "tags": [
+        "港股通",
+        "权限开通",
+        "机构客户",
+        "投资者适当性",
+        "开户材料"
+      ],
+      "clauses": [
+        {
+          "ref": "参与条件／机构投资者",
+          "text": "机构投资者\n符合法律、行政法规、部门规章、规范性文件和业务规则的规定，不存在规定禁止或者限制从事港股通交易的情形\n有效身份证明文件（公司制法人为工商营业执照及组织机构代码证，社团法人为社团法人登记证书及组织机构代码证，事业法人为事业法人登记证书及组织机构代码证，机关法人为机关法人成立批文及组织机构代码证等）及复印件（加盖公章）\n法定代表人证明书、法定代表人授权委托书和法定代表人的有效身份证明文件复印件(需加盖公章，授权委托书还需法定代表人签章）\n经办人有效身份证明文件及复印件(加盖公章)\n沪/深法人普通证券账户卡原件及加盖公章的复印件\n公司同意开展港股通业务的有效证明文件\n已填写《投资者风险承受能力评估问卷》（两年内），风险测评结果≥C4\n通过《港股通投资者知识测试问卷》测试，得分≥80分\n签署《沪/深港通下的港股通交易风险揭示书》\n签署《沪/深港通下的港股通委托协议》"
+        }
+      ]
+    },
+    {
+      "id": "dw-options-personal",
+      "source": "dw-options-access",
+      "title": "股票期权个人投资者准入条件",
+      "tags": [
+        "股票期权",
+        "权限开通",
+        "资产门槛",
+        "交易经验",
+        "风险评估",
+        "投资者适当性"
+      ],
+      "clauses": [
+        {
+          "ref": "个人投资者准入条件",
+          "text": "个人投资者准入条件\n（一）申请开户前20个交易日日均托管在公司的证券市值与资金账户可用余额（不含通过融资融券交易融入的资金和证券），合计不低于人民币50万元；\n（二）客户在证券公司开立相应市场的A股账户6个月以上并具备融资融券业务参与资格或者金融期货交易经历；或者客户在期货公司开户6个月以上并具有金融期货交易经历；\n（三）具备期权基础知识，通过相应交易所认可的相关测试；\n（四）具有相应交易所认可的期权模拟交易经历；\n（五）具有相应的风险承受能力；\n（六）不存在严重不良诚信记录，不存在法律、法规、规章和交易所业务规则禁止或者限制从事期权交易的情形；\n（七）交易所规定的其他条件。\n个人投资者参与股票期权交易，应当通过公司组织的期权投资者适当性综合评估。港澳台投资者须满足《指引》相关要求，方可参与股票期权交易。\n已在公司开立沪市衍生品合约账户且满足上述第（六）项条件的个人投资者开通深市衍生品合约账户时，视同符合本条要求。"
+        }
+      ]
+    },
+    {
+      "id": "dw-options-institution",
+      "source": "dw-options-access",
+      "title": "股票期权普通机构及专业机构准入标准",
+      "tags": [
+        "股票期权",
+        "机构客户",
+        "资产门槛",
+        "投资者适当性"
+      ],
+      "clauses": [
+        {
+          "ref": "普通机构与专业机构准入条件",
+          "text": "普通机构投资者准入条件\n普通机构投资者参与期权交易，应当符合下列条件：\n（一）申请开户前20个交易日日均托管在我公司的证券市值与资金账户可用余额（不含通过融资融券交易融入的证券和资金），合计不低于人民币100万元；\n（二）上一季度末净资产不低于人民币100万元（新成立的机构取最近净资产）；\n（三）机构相关业务人员具备期权基础知识，通过相应交易所认可的相关知识测试；相关业务人员主要是指期权投资决策人员以及下单人员；\n（四）机构相关业务人员具有与三级期权交易权限相对应的相应交易所认可的期权模拟交易经历；\n（五）不存在严重不良诚信记录和法律、法规、规章和交易所业务规则禁止或者限制从事期权交易的情形；\n（六）交易所规定的其他条件。\n已在公司开立沪市衍生品合约账户且满足上述第（五）项条件的普通机构投资者开通深市衍生品合约账户时，视同符合本条要求。\n专业机构投资者准入标准\n除法律、法规、规章以及监管机构另有规定外，下列专业机构投资者参与期权交易，不对其进行综合评估：\n（一）商业银行、期权经营机构、保险机构、信托公司、基金管理公司、财务公司、合格境外机构投资者等专业机构及其分支机构；\n（二）证券投资基金、社保基金、养老基金、企业年金、信托计划、资产管理计划、银行及保险理财产品，以及由第一项所列专业机构担任管理人的其他基金或者委托投资资产；\n（三）监管机构及本所规定的其他专业机构投资者。"
+        }
+      ]
+    },
+    {
+      "id": "dw-options-margin",
+      "source": "dw-options-risk",
+      "title": "股票期权保证金、追保及强平预警参数",
+      "tags": [
+        "股票期权",
+        "保证金",
+        "追保",
+        "强制平仓",
+        "风险参数"
+      ],
+      "clauses": [
+        {
+          "ref": "风险参数公示／保证金及风险值",
+          "text": "保证金收取标准\n在交易所保证金计算值的基础上上浮20%\n组合保证金收取标准\n在交易所保证金计算值的基础上上浮20%\n客户实时风险值1\n按照公司保证金水平计算的客户实时价格保证金/该客户保证金总额(扣除行权待交收等冻结的资金后)\n客户实时风险值2\n按照交易所保证金水平计算的客户实时价格保证金/该客户保证金总额(扣除行权待交收等冻结的资金后)\n追保线\n公司实时风险值>90%\n强平预警线\n公司实时风险值>100%\n即时处置线\n交易所实时风险值>100%"
+        }
+      ]
+    },
+    {
+      "id": "dw-options-withdrawal",
+      "source": "dw-options-risk",
+      "title": "股票期权违约金及大额出金预约公示",
+      "tags": [
+        "股票期权",
+        "出金",
+        "资金转出",
+        "违约金",
+        "预约"
+      ],
+      "clauses": [
+        {
+          "ref": "风险参数公示／违约金及出金",
+          "text": "违约金利率\n按日千分之一\n单日最高出金金额\n200万(大额出金需预约)"
+        }
+      ]
+    },
+    {
+      "id": "dw-backup-trading",
+      "source": "dw-alternatives",
+      "title": "交易系统异常时可使用的替代交易及电话委托",
+      "tags": [
+        "替代交易",
+        "电话委托",
+        "系统故障",
+        "无法登录",
+        "95330"
+      ],
+      "clauses": [
+        {
+          "ref": "一、信息技术突发事件；二、支持的交易方式",
+          "text": "一、可能出现的信息技术突发事件\n包括但不限于网上交易系统、移动 APP 技术故障或遭受恶意攻击、投资者在本公司开立的证券账户被锁定无法登录操作、本公司其他后台信息系统技术故障等。\n二、本公司可支持的交易方式\n(1) PC 端应用：东吴证券秀财金融终端;\n(2) 移动 APP 应用：东吴秀财、同花顺高端版;\n(3) 电话委托：95330、4008601555、051233396288。"
+        }
+      ]
+    },
+    {
+      "id": "dw-service-contact",
+      "source": "dw-alternatives",
+      "title": "交易故障应对、账户安全与东吴证券客服联系方式",
+      "tags": [
+        "替代交易",
+        "账户安全",
+        "客服热线",
+        "联系方式",
+        "系统故障"
+      ],
+      "clauses": [
+        {
+          "ref": "三、安全提示及公司联系方式",
+          "text": "三、安全提示\n本公司特别提示投资者注意防范和应对上述信息技术突发事件发生时可能出现的风险，请您至少准备 2 种（或以上）终端软件，当一种软件或委托方式无法正常使用时可以及时切换备用交易终端下达委托指令，以避免您的交易受到影响。建议您将本公司客服热线电话、官方网站及可支持的交易方式等相关信息记录存档，当发生信息技术突发事件时，关注本公司对相关情况的公告公示或短信通知，根据个人实际需求选择替代交易方式或及时与本公司客服人员取得联系，妥善应对可能出现的风险。\n请投资者保管好在本公司开立的证券账户及个人相关信息，为避免个人敏感信息泄露，请您尽量不通过公用电脑终端登录证券账户，不轻信任何形式的非本公司官方信息，不登录可疑网址或点击可疑网络链接。\n本公司联系方式\n地址：苏州市工业园区星阳街 5 号\n官方网站：https://www.dwzq.com.cn\n客服热线：95330 传真：0512-62938833\n邮箱：dwzq601555@dwzq.com.cn\n东吴证券股份有限公司"
+        }
+      ]
+    },
+    {
+      "id": "dw-trading-download",
+      "source": "dw-download",
+      "title": "东吴秀财、同花顺及PC交易终端官网下载",
+      "tags": [
+        "软件下载",
+        "东吴秀财",
+        "同花顺",
+        "交易终端",
+        "安装"
+      ],
+      "clauses": [
+        {
+          "ref": "下载中心／证券交易软件",
+          "text": "东吴秀财 - Android端\nV 9.4.1 (2026.08.28)\n《隐私政策》\n《权限信息》\n东吴证券官方交易平台，搭载A5毫秒级快速交易柜台，提供业内首家数字AI服务、高阶增值交易工具、7*24小时线上业务办理、丰富的线上财富商城、200+分级分类数字服务和统一E账户数字管家服务。\n东吴秀财 - iOS端\nV 9.0.3 (2025.07.08)\n《隐私政策》\n《权限信息》\n东吴证券官方交易平台，搭载A5毫秒级快速交易柜台，提供业内首家数字AI服务、高阶增值交易工具、7*24小时线上业务办理、丰富的线上财富商城、200+分级分类数字服务和统一E账户数字管家服务。\n东吴秀财金融终端2.0\nv8.70.50.300 (2026.09.29)\n秀财金融终端2.0是东吴证券采用最新AI技术倾心为投资者打造的PC金融终端，它集行情、交易、理财、资讯等功能于一体，支持可视化看盘、高端交易、智能选股等特色服务，力求以科技赋能投资，助力投资者全方位的分析股票，轻松决策。\n东吴秀财独立下单程序\nv5.58.91.453 (2026.06.29)\n聚焦交易服务，专注于纯粹的交易需求。\n东吴证券同花顺高端版 - Android端\nV4.7.11 (2026.11.27)\n《隐私政策》\n《权限信息》\n集行情、交易、理财、资讯等功能于一体的交易APP，通过轻量级的功能设计满足用户基本交易需求。\n东吴证券同花顺高端版 - iOS端\nV 4.7.10 (2026.11.27)\n《隐私政策》\n《权限信息》\n集行情、交易、理财、资讯等功能于一体的交易APP，通过轻量级的功能设计满足用户基本交易需求。\n秀智投策略交易终端\nV2.1.35.0 (2026.11.07)\n秀智投策略交易终端是东吴证券为专业的个人投资者打造的PC交易终端，它集行情、交易、风控等功能于一体，支持策略编辑、AI策略调试、算法交易等特色服务，力求以科技赋能投资。"
+        }
+      ]
+    },
+    {
+      "id": "dw-software-check",
+      "source": "dw-download",
+      "title": "如何校验官网交易客户端的完整性",
+      "tags": [
+        "软件下载",
+        "账户安全",
+        "SM3",
+        "校验",
+        "客户端"
+      ],
+      "clauses": [
+        {
+          "ref": "下载中心／SM3摘要计算工具",
+          "text": "SM3摘要计算工具（安全工具）\n软件介绍：为了确保您所下载的东吴证券网上交易客户端是完整和安全可靠的，我们建议您使用SM3生成器校验。 SM3码生成器主要用来验证下载后的文件是否与我公司提供的原始文件一致。\nSM3：9C6CC95BF818727524BC51A340CBB1C5541B6507A55CA222C28279936596AE1B\n下载"
+        }
+      ]
+    },
+    {
+      "id": "dw-repo-renaming",
+      "source": "dw-repo-info",
+      "title": "国债逆回购更名后交易方式与收益计算是否变化",
+      "tags": [
+        "逆回购",
+        "通用回购",
+        "计息",
+        "更名"
+      ],
+      "clauses": [
+        {
+          "ref": "更名、交易方式及收益说明",
+          "text": "根据沪深交易所《关于做好证券交易所债券通用质押式回购业务投资者教育有关事项的通知》要求，原市场俗称的“国债逆回购”，正式规范统一业务名称为“债券通用质押式回购逆回购”，简称“通用回购逆回购”业务。与此同时，“国债逆回购”对应的正回购方业务名称也相应规范为“债券通用质押式回购”，简称“通用回购”。\n更名后交易门槛和操作方式会改变吗?\n不会。此次更名仅为业务名称的标准化规范，并非业务本质的变更。投资者最关心的核心交易规则与操作方式均保持不变。\n更名后收益会受到影响吗?\n不会。此次更名不涉及交易规则、计息方式和资金结算安排的变更，因此投资者参与该业务获得的收益计算方式不会发生任何变化。"
+        }
+      ]
+    },
+    {
+      "id": "dw-repo-codes",
+      "source": "dw-repo-info",
+      "title": "通用回购逆回购期限品种与沪深代码",
+      "tags": [
+        "逆回购",
+        "通用回购",
+        "证券代码",
+        "期限品种",
+        "204001",
+        "131810"
+      ],
+      "clauses": [
+        {
+          "ref": "通用回购逆回购的期限品种和代码",
+          "text": "通用回购逆回购有哪些期限品种和代码?\n通用回购逆回购的期限品种非常丰富，按回购期限可分为1天、2天、3天、4天、7天、14天、28天、91天和182天等。\n代码方面，上交所的代码为“204”，简称为“GC”，其中后三位是以天数表示的期限，例如1天期就是204001，简称GC001。深交所的代码为“1318\"，简称为“R-*”，例如1天期就是131810，简称R-001。"
+        }
+      ]
+    },
+    {
+      "id": "dw-repo-liquidity",
+      "source": "dw-repo-risk",
+      "title": "逆回购资金可用可取时间与交易风险",
+      "tags": [
+        "逆回购",
+        "资金转出",
+        "可用可取",
+        "流动性风险",
+        "利率波动"
+      ],
+      "clauses": [
+        {
+          "ref": "投资者需要注意哪些风险",
+          "text": "投资者需要注意哪些风险?\n尽管通用回购逆回购是一种风险较低的短期理财工具，但投资者仍需注意以下风险：\n流动性风险：逆回购资金在到期日当天可用但不可取，到期日的次一交易日资金方可转出。\n利率波动风险：逆回购的收益率随市场资金面变化而波动，尤其在月末、季末、节假日前容易出现冲高回落，投资者应关注下单时的实际成交利率，不要盲目追高。\n操作风险：逆回购交易须通过证券账户操作，投资者需熟悉交易规则，避免因操作失误导致申报无效。\n市场风险：逆回购收益率并非保本保收益，尽管有质押品担保，但仍存在一定的利率风险和对手方风险。"
+        }
+      ]
+    },
+    {
+      "id": "dw-bse-appropriateness",
+      "source": "dw-bse-risk",
+      "title": "北交所风险警示及退市整理股票的权限与风险匹配",
+      "tags": [
+        "北交所",
+        "风险警示",
+        "退市整理",
+        "风险评估",
+        "投资者适当性",
+        "权限开通"
+      ],
+      "clauses": [
+        {
+          "ref": "风险揭示与适当性匹配",
+          "text": "参与北交所风险警示股票及退市整理股票交易的投资者，应当符合北交所适当性要求，具备北交所交易权限。普通投资者的风险承受能力应达到“积极型C4”，与风险警示股票及退市整理股票风险等级“中高风险R4”相匹配。股票退市整理期间，北交所公布其当日买入、卖出金额最大的五家会员证券营业部或交易单元的名称及其各自的买入、卖出金额。退市整理期间交易不纳入北交所指数的计算，成交量计入当日市场成交总量。"
+        }
+      ]
+    },
+    {
+      "id": "dw-bse-last-day",
+      "source": "dw-bse-delisting",
+      "title": "北交所退市整理股票剩余交易日提醒",
+      "tags": [
+        "北交所",
+        "退市整理",
+        "交易时间",
+        "最后交易日",
+        "风险警示"
+      ],
+      "clauses": [
+        {
+          "ref": "退市整理期倒计时",
+          "text": "退市整理股票在摘牌前的每一个交易日都极为珍贵。证券公司会在每个交易日开市前向客户提示相关股票的剩余交易日等信息。投资者应当密切关注退市整理股票的剩余交易日和最后交易日，否则有可能错失卖出机会，造成不必要的损失。"
+        }
+      ]
+    },
+    {
+      "id": "dw-manager-account-safety",
+      "source": "dw-manager-risk",
+      "title": "客户经理能否代客理财与个人证券账户外借风险",
+      "tags": [
+        "账户安全",
+        "客户经理",
+        "代客理财",
+        "账户外借",
+        "投资者保护"
+      ],
+      "clauses": [
+        {
+          "ref": "秀财提醒",
+          "text": "秀财提醒\n根据有关规定，证券公司从业人员（含客户经理）严禁私下接受客户委托，代客理财（包括操作客户账户、管理客户资金），此类行为属于明确的违规操作。投资者也应当清楚，个人证券账户不得外借，切勿轻信从业人员“代客理财、保本高收益”的承诺，避免因违规操作导致财产损失。"
         }
       ]
     }

@@ -23,6 +23,17 @@ TERMS = {
     "申购市值": ["持有市值", "市值要求"], "申购额度": ["能申购多少", "申购单位"],
     "重复申购": ["多次申购", "多个账户", "重复打新"], "融资融券": ["两融", "融资买入", "融资交易"],
     "融资保证金": ["保证金", "融资比例"],
+    "港股通": ["沪港通", "深港通", "港股交易"],
+    "股票期权": ["期权", "衍生品合约账户", "期权限购"],
+    "逆回购": ["国债逆回购", "通用回购逆回购", "债券通用质押式回购逆回购"],
+    "北交所": ["北证", "北京证券交易所"],
+    "退市整理": ["退市整理期", "最后交易日", "摘牌"],
+    "风险警示": ["风险警示股票"],
+    "账户查询": ["客户号", "账户信息", "对账单", "电子协议", "股东账户"],
+    "资料更新": ["身份证", "证件更新", "个人信息", "修改资料"],
+    "软件下载": ["下载", "安装", "客户端", "同花顺", "交易终端"],
+    "替代交易": ["登录不了", "无法登录", "登录失败", "打不开", "系统故障", "电话委托", "95330", "客服热线"],
+    "账户安全": ["代客理财", "账户外借", "账号外借", "保本高收益", "账户密码"],
 }
 
 
@@ -43,7 +54,7 @@ def read_index():
     for item in data["entries"]:
         source = sources[item["source"]]
         entries[item["id"]] = {**item, "doc": source, "exchange": source["exchange"],
-                               "fetched_at": data["fetched_at"]}
+                               "fetched_at": source.get("fetched_at", data["fetched_at"])}
     return data, entries
 
 
@@ -65,7 +76,9 @@ def rank(entries, query, exchange=None):
              for i in range(len(word) - 1)} - {"可以", "什么", "怎么", "是否", "如何", "请问", "一下", "我想", "了解"}
     scored = []
     for entry in entries.values():
-        if (exchange and entry["exchange"] != exchange) or (markets and entry["exchange"] not in markets):
+        if exchange and entry["exchange"] != exchange:
+            continue
+        if markets and entry["exchange"] not in markets and (entry["exchange"] not in {"东吴证券", "其他"} or only_market):
             continue
         tags = set(entry["tags"])
         overlap = matched & tags
@@ -113,7 +126,7 @@ def profile(segments):
                 continue
             terms = keywords(sentence)
             for term in terms:
-                if term in ("科创板", "创业板", "主板", "ETF", "融资融券", "新股申购") and term not in interests:
+                if term in ("科创板", "创业板", "主板", "ETF", "融资融券", "新股申购", "港股通", "股票期权", "逆回购", "北交所") and term not in interests:
                     interests.append(term)
                     proofs.append({"field": "关注业务", **evidence(s)})
             for term in ("权限开通", "资产门槛", "涨跌幅", "盘后交易", "撤单", "交易时间", "新股申购", "融资保证金", "风险揭示", "申报数量", "当日回转"):

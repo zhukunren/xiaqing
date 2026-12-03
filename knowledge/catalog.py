@@ -1,4 +1,4 @@
-"""Editorial titles and search terms. The clause bodies come from the exchanges."""
+"""Exchange document titles and search terms; DWZQ pages are in dwzq_catalog.py."""
 
 SOURCES = {
     "sse-trading": {

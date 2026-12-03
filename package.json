@@ -1,0 +1,11 @@
+{
+  "name": "xiaqing-knowledge",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "parse-knowledge": "node scripts/parse_knowledge.mjs"
+  },
+  "dependencies": {
+    "@openai/codex-sdk": "0.173.0"
+  }
+}

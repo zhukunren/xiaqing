@@ -57,6 +57,13 @@ def initialize():
                 call_id TEXT PRIMARY KEY REFERENCES calls(id), note TEXT NOT NULL,
                 followup TEXT NOT NULL, revision INTEGER NOT NULL
             );
+            CREATE TABLE IF NOT EXISTS knowledge_imports (
+                id TEXT PRIMARY KEY, kind TEXT NOT NULL, title TEXT NOT NULL, source_url TEXT NOT NULL,
+                original_name TEXT NOT NULL, filename TEXT NOT NULL DEFAULT '', sha256 TEXT NOT NULL DEFAULT '',
+                status TEXT NOT NULL DEFAULT 'queued', phase TEXT NOT NULL DEFAULT '等待解析',
+                error TEXT NOT NULL DEFAULT '', result TEXT NOT NULL DEFAULT '{}',
+                created_at TEXT NOT NULL, updated_at TEXT NOT NULL
+            );
         """)
         db.execute("INSERT OR IGNORE INTO settings VALUES ('phone_salt',?)", (secrets.token_hex(32),))
         for row in db.execute("SELECT id FROM calls WHERE status='recording'").fetchall():
@@ -76,6 +83,31 @@ def initialize():
             for s in sample["segments"]:
                 db.execute("INSERT INTO segments VALUES (?,?,?,?,?,?)",
                            (s["id"], "sample", s["offset_ms"], s["role"], s["text"], "sample"))
+        # These read-only example calls share the example customer's history.
+        for record in sample_customer_data()["phone_records"]:
+            inserted = db.execute("""INSERT OR IGNORE INTO calls
+                (id,customer_key,name,phone,started,mode,status,duration_ms)
+                VALUES(?,?,?,?,?,'sample','complete',?)""",
+                (record["id"], "sample", "陈女士", "138 **** 0618", record["started"], record["duration_ms"])).rowcount
+            if inserted:
+                for i, segment in enumerate(record["segments"]):
+                    db.execute("INSERT INTO segments VALUES (?,?,?,?,?,?)",
+                               (f"{record['id']}-{i}", record["id"], segment["offset_ms"],
+                                segment["role"], segment["text"], "sample"))
+                db.execute("INSERT INTO call_reviews VALUES (?,?,?,1)",
+                           (record["id"], record["note"], record["followup"]))
+
+
+def sample_customer_data():
+    return json.loads((ROOT / "sample/customer.json").read_text("utf-8"))
+
+
+def customer_record(customer_key):
+    """Example master data stays separate from facts extracted from conversations."""
+    if customer_key != "sample":
+        return None
+    return {**{key: value for key, value in sample_customer_data().items() if key != "phone_records"},
+            "is_demo": True}
 
 
 def new_call(name, phone, mode, recording=None):
@@ -143,11 +175,12 @@ def save_review(call_id, note, followup, revision):
     return bool(changed)
 
 
-def summaries():
+def summaries(customer_key=None):
     with connect() as db:
         return [dict(row) for row in db.execute("""
-            SELECT c.id,c.customer_key,c.name,c.phone,c.started,c.mode,c.status,c.duration_ms,
-                   COALESCE(r.followup,'none') AS followup,COUNT(s.id) AS count FROM calls c
+            SELECT c.id,c.customer_key,c.name,c.phone,c.started,c.mode,c.status,c.duration_ms,c.audio,
+                   COALESCE(r.followup,'none') AS followup,COALESCE(r.note,'') AS note,COUNT(s.id) AS count FROM calls c
             LEFT JOIN call_reviews r ON r.call_id=c.id LEFT JOIN segments s ON s.call_id=c.id
+            WHERE (? IS NULL OR c.customer_key=?)
             GROUP BY c.id ORDER BY c.mode='sample',c.started DESC,c.rowid DESC
-        """)]
+        """, (customer_key, customer_key))]

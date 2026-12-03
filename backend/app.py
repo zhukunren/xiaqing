@@ -1,3 +1,6 @@
+import os
+import asyncio
+from contextlib import suppress
 from contextlib import asynccontextmanager
 from typing import Literal
 from urllib.parse import quote, urlparse
@@ -9,18 +12,25 @@ from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from . import database as db
-from . import insights, local_audio, speech
+from . import insights, local_audio, other_knowledge, speech
 
 
 @asynccontextmanager
 async def startup(app):
     db.initialize()
     app.state.catalog, app.state.rules = insights.read_index()
-    yield
+    other_knowledge.initialize()
+    worker = asyncio.create_task(other_knowledge.worker())
+    try:
+        yield
+    finally:
+        worker.cancel()
+        with suppress(asyncio.CancelledError):
+            await worker
 
 
-app = FastAPI(title="东吴证券 · 客户服务工作台", lifespan=startup)
-app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "[::1]", "testserver"])
+app = FastAPI(title="客服·营销AI赋能平台", lifespan=startup)
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=os.environ.get("ALLOWED_HOSTS", "localhost,127.0.0.1,[::1],testserver").split(","))
 
 
 @app.middleware("http")
@@ -28,6 +38,10 @@ async def same_origin(request: Request, call_next):
     origin = request.headers.get("origin")
     if request.method not in ("GET", "HEAD", "OPTIONS") and origin and urlparse(origin).netloc != request.headers.get("host"):
         return JSONResponse({"detail": "请在本地工作台操作"}, status_code=403)
+    if request.method == "POST" and request.url.path == "/api/knowledge/imports":
+        length = request.headers.get("content-length", "")
+        if length.isdigit() and int(length) > other_knowledge.MAX_BYTES + 128 * 1024:
+            return JSONResponse({"detail": "单个文件不能超过 20 MB。"}, status_code=413)
     response = await call_next(request)
     if request.url.path.startswith("/api/"):
         response.headers["Cache-Control"] = "no-store"
@@ -70,6 +84,15 @@ class Favorite(BaseModel):
     saved: bool
 
 
+def current_knowledge():
+    added_sources, added_entries = other_knowledge.knowledge()
+    catalog = app.state.catalog
+    return ({**catalog, "sources": catalog["sources"] + added_sources,
+             "entries": catalog["entries"] + list(added_entries.values()),
+             "fetched_at": max([catalog["fetched_at"]] + [source["fetched_at"] for source in added_sources])},
+            {**app.state.rules, **added_entries})
+
+
 def get_call(call_id):
     try:
         return db.call_row(call_id)
@@ -88,38 +111,83 @@ def rule_summary(rule):
     parts = rule["clauses"]
     return dict(id=rule["id"], title=rule["title"], tags=rule["tags"], exchange=rule["exchange"],
                 refs="、".join(p["ref"].rstrip("、") for p in parts),
-                excerpt=" ".join(p["text"].replace("\n", "") for p in parts)[:160], published=rule["doc"]["published"])
+                excerpt=" ".join(p["text"].replace("\n", " ") for p in parts)[:160], published=rule["doc"]["published"],
+                kind=rule["doc"].get("kind", "交易所规则"))
 
 
 @app.get("/api/status")
 def status():
     with db.connect() as conn:
         fav = [r[0] for r in conn.execute("SELECT rule_id FROM favorites ORDER BY rowid DESC")]
-    index = app.state.catalog
+    index, _ = current_knowledge()
     return dict(speech=speech.available(), speech_model=speech.MODEL, entries=len(index["entries"]), sources=len(index["sources"]),
                 fetched_at=index["fetched_at"], favorites=fav,
                 promo_available=(db.ROOT / "web/media/soochow-workbench.mp4").is_file())
 
 
 @app.get("/api/rules")
-def rules(q: str = Query("", max_length=300), exchange: Literal["上交所", "深交所"] | None = None):
-    return [rule_summary(r) for r in insights.rank(app.state.rules, q, exchange)]
+def rules(q: str = Query("", max_length=300), exchange: Literal["上交所", "深交所", "东吴证券", "其他"] | None = None):
+    _, all_rules = current_knowledge()
+    return [rule_summary(r) for r in insights.rank(all_rules, q, exchange)]
 
 
 @app.get("/api/rules/{rule_id}")
 def rule_details(rule_id: str):
-    if rule_id not in app.state.rules:
+    _, all_rules = current_knowledge()
+    if rule_id not in all_rules:
         raise HTTPException(404, "未找到该知识条目")
-    return app.state.rules[rule_id]
+    return all_rules[rule_id]
 
 
 @app.get("/api/sources/{source_id}/original")
 def original(source_id: str):
-    source = next((s for s in app.state.catalog["sources"] if s["id"] == source_id), None)
+    catalog, _ = current_knowledge()
+    source = next((s for s in catalog["sources"] if s["id"] == source_id), None)
     if not source:
         raise HTTPException(404, "未找到原件")
-    path = db.ROOT / "knowledge/originals" / source["original"]
+    if source.get("import_id"):
+        try:
+            path = other_knowledge.original_path(source["import_id"])
+        except KeyError:
+            raise HTTPException(404, "原始文件不存在")
+    else:
+        path = db.ROOT / "knowledge/originals" / source["original"]
     return FileResponse(path, filename=source["title"] + path.suffix, media_type="application/octet-stream")
+
+
+@app.get("/api/knowledge/imports")
+def imports():
+    return other_knowledge.list_jobs()
+
+
+@app.post("/api/knowledge/imports", status_code=202)
+async def import_knowledge(title: str = Form("", max_length=120), url: str = Form("", max_length=2000),
+                           file: UploadFile | None = None):
+    try:
+        return await other_knowledge.create_import(title, url, file)
+    except other_knowledge.ImportProblem as error:
+        raise HTTPException(422, str(error))
+    finally:
+        if file:
+            await file.close()
+
+
+@app.get("/api/knowledge/imports/{import_id}")
+def import_status(import_id: str):
+    try:
+        return other_knowledge.public_job(other_knowledge.get_job(import_id))
+    except KeyError:
+        raise HTTPException(404, "未找到导入任务")
+
+
+@app.post("/api/knowledge/imports/{import_id}/retry", status_code=202)
+def retry_import(import_id: str):
+    try:
+        return other_knowledge.retry(import_id)
+    except KeyError:
+        raise HTTPException(404, "未找到导入任务")
+    except other_knowledge.ImportProblem as error:
+        raise HTTPException(409, str(error))
 
 
 @app.put("/api/favorites/{rule_id}")
@@ -135,7 +203,7 @@ def favorite(rule_id: str, item: Favorite):
 
 @app.get("/api/calls")
 def calls():
-    return db.summaries()
+    return [{**call, "customer": db.customer_record(call["customer_key"])} for call in db.summaries()]
 
 
 @app.post("/api/calls", status_code=201)
@@ -161,8 +229,10 @@ def details(call_id: str):
     call = get_call(call_id)
     segments = db.segments_for(call_id)
     topics = insights.keywords(" ".join(s["text"] for s in segments))
-    recommended = insights.rank(app.state.rules, " ".join(topics))[:4] if topics else []
+    _, all_rules = current_knowledge()
+    recommended = insights.rank(all_rules, " ".join(topics))[:4] if topics else []
     return {**call, "monitor": speech.monitor(call_id), "segments": segments, "keywords": topics, "profile": insights.profile(segments),
+            "customer": db.customer_record(call["customer_key"]), "phone_records": db.summaries(call["customer_key"]),
             "recommendations": [rule_summary(r) for r in recommended]}
 
 
@@ -218,13 +288,20 @@ def export_record(call_id: str):
     call = get_call(call_id)
     parts = db.segments_for(call_id)
     profile = insights.profile(parts)
+    customer = db.customer_record(call["customer_key"])
     stamp = call["started"][:16].replace("T", " ")
-    lines = ["东吴证券客户服务工作台 · 通话交接记录", "", f"客户称呼　{call['name']}",
-             f"来电号码　{call['phone'] or '未登记'}", f"通话时间　{stamp}", f"通话时长　{timecode(call['duration_ms'])}",
-             "", "【服务小结】", call["note"] or "暂无小结", "跟进状态　" + (FOLLOWUP[call["followup"]] if call["revision"] else "未标记"),
-             "", "【客户自述与咨询】", "关注业务　" + ("、".join(profile["markets"]) or "待了解"),
-             "投资经验　" + (profile["experience"] or "待了解"), "资产自述　" + (profile["assets"] or "待了解"),
-             "咨询意向　" + ("、".join(profile["intents"]) or "待了解"), "", "【逐句记录】"]
+    lines = ["客服·营销AI赋能平台 · 通话交接记录", "", f"客户称呼　{call['name']}",
+             f"来电号码　{call['phone'] or '未登记'}", f"通话时间　{stamp}", f"通话时长　{timecode(call['duration_ms'])}"]
+    if customer:
+        lines.extend(["", "【客户资料 · 示例】", "客户号　" + customer["customer_number"],
+                      "所属营业部　" + customer["branch"], "客户经理　" + customer["account_manager"],
+                      "投资经验　" + customer["investment_experience"],
+                      f"总资产　{customer['assets_yuan']:,.2f} 元（{customer['assets_as_of']}）",
+                      "已开通权限　" + "、".join(p["name"] for p in customer["permissions"] if p["enabled"])])
+    lines.extend(["", "【服务小结】", call["note"] or "暂无小结",
+                  "跟进状态　" + (FOLLOWUP[call["followup"]] if call["revision"] else "未标记"),
+                  "", "【本次咨询】", "关注业务　" + ("、".join(profile["markets"]) or "待了解"),
+                  "咨询意向　" + ("、".join(profile["intents"]) or "待了解"), "", "【逐句记录】"])
     lines.extend([f"{timecode(s['offset_ms'])}　{ROLES[s['role']]}　{s['text']}" for s in parts] or ["暂无片段"])
     filename = f"通话交接记录_{stamp.replace(':', '').replace(' ', '_')}_{call_id[:8]}.txt"
     return PlainTextResponse("\ufeff" + "\r\n".join(lines) + "\r\n", headers={
@@ -255,11 +332,11 @@ def recording(call_id: str):
 
 @app.get("/api/customers/{customer_key}")
 def customer(customer_key: str):
-    calls = [c for c in db.summaries() if c["customer_key"] == customer_key]
+    calls = db.summaries(customer_key)
     if not calls:
         raise HTTPException(404, "未找到客户记录")
     conversations = [s for c in reversed(calls) for s in db.segments_for(c["id"])]
-    return {"calls": calls, "profile": insights.profile(conversations)}
+    return {"customer": db.customer_record(customer_key), "calls": calls, "profile": insights.profile(conversations)}
 
 
 app.websocket("/api/calls/{call_id}/stream")(speech.stream)

@@ -2,11 +2,8 @@
 
 import hashlib
 import io
-import json
-import os
 import re
 import sys
-import tempfile
 import xml.etree.ElementTree as ET
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
@@ -23,6 +20,7 @@ from urllib3.util.retry import Retry
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from knowledge.catalog import SOURCES, TOPICS
+from knowledge.store import publish_catalog
 
 DEST = ROOT / "knowledge"
 ORIGINALS = DEST / "originals"
@@ -130,12 +128,7 @@ def main():
                 raise ValueError(f"Missing clause {source} / {ref}")
             parts.append({"ref": ref, "text": body})
         entries.append(dict(id=key, source=source, title=title, tags=tags.split(), clauses=parts))
-    catalog = dict(fetched_at=datetime.now(CN).isoformat(timespec="seconds"),
-                   sources=[m for m, _ in collected.values()], entries=entries)
-    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=DEST, delete=False) as f:
-        json.dump(catalog, f, ensure_ascii=False, indent=2)
-        temp = f.name
-    os.replace(temp, DEST / "index.json")
+    publish_catalog(DEST, [m for m, _ in collected.values()], entries, datetime.now(CN).isoformat(timespec="seconds"))
     print(f"Indexed {len(entries)} topics from {len(collected)} official publications.")
 
 
